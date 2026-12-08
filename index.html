@@ -259,7 +259,7 @@ document.getElementById('ce').addEventListener('click',function(){openLink('mail
 document.getElementById('cc').addEventListener('click',function(){var t=summary();function ok(){cn.textContent='Copiado. Pegalo en tus notas o donde quieras.'}function bad(){cn.textContent='No se pudo copiar solo. Probá con WhatsApp o correo.'}try{navigator.clipboard.writeText(t).then(ok,bad)}catch(x){bad()}});
 try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(x){noStore=true;st.textContent='No se guarda en este navegador: usá Guardar copia'}
 var cf=document.getElementById('cf'),fp=document.getElementById('fullp'),DL=null;
-if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(d){DL=d;cf.hidden=false;fp.hidden=false}}).catch(function(){})}
+DL={save:function(o){return new Promise(function(res,rej){try{var b=new Blob([o.data],{type:'text/html'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);res({status:'saved'})}catch(x){rej({code:'unavailable'})}})}};cf.hidden=false;fp.hidden=false;
 cf.addEventListener('click',function(){
 if(!DL)return;
 var c=document.documentElement.cloneNode(true);
