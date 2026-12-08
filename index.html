@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Con otros ojos · Journaling 2026</title>
+<meta name="claude:search" content="Journaling interactivo de cierre de año 2026 en ocho pasos: primera impresión, recap, gratitud y un ritual de dos papelitos. Se completa en pantalla, se guarda solo en el dispositivo y admite dos fotos. Colores crema, lila y marrón.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Dancing+Script:wght@500&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#FAF5EF;--card:#FFFBF6;--ink:#3C201D;--soft:#8A6E66;--line:#DCCDC3;--lila:#B79FDB;--lilaink:#5F4A82;--sel:#EADFF7;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 'DM Sans',system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 18px 60px}
+h1,h2{font-family:'Montserrat',system-ui,sans-serif;font-weight:800;margin:0;line-height:1.1}
+.script{font-family:'Dancing Script',cursive;font-size:1.55rem;line-height:1.25;margin:14px 0 18px}
+.pill{display:inline-block;border:3px solid var(--lila);border-radius:50%/60%;padding:.35em 1em;font-size:1.5rem}
+.cover{text-align:center;padding:36px 0 24px}
+.cover h1{font-size:2.8rem;border:4px solid var(--lila);border-radius:50%/50%;padding:.7em .5em;margin:0 auto 22px;max-width:420px}
+.sub{color:var(--soft);font-size:.95rem}
+section{margin-top:44px}
+.tip{border:2px solid var(--lila);border-radius:12px;padding:14px 16px;background:var(--card);font-size:.95rem}
+label,.q{display:block;margin:20px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;resize:vertical}
+textarea{min-height:96px}
+textarea:focus,input:focus,button:focus-visible,.chip:focus-within{outline:3px solid var(--lila);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0}
+.chip span{display:block;border:1.5px solid var(--ink);border-radius:10px;padding:8px 14px;font-weight:500;font-size:.9rem;cursor:pointer;background:var(--card)}
+.chip input:checked+span{background:var(--lila);color:#1F1513;border-color:var(--lila)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;min-width:560px;width:100%}
+th{font-size:.85rem;text-align:left;padding:6px;color:var(--lilaink)}
+td{border:1.5px solid var(--lila);padding:0;vertical-align:top}
+td.r{font-weight:700;padding:8px;font-size:.85rem;width:96px}
+td textarea{border:0;border-radius:0;min-height:92px;background:transparent;font-size:.9rem}
+.grid10{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.grid10 div{display:flex;gap:6px;align-items:center}
+.grid10 b{font-weight:500;min-width:1.5em;color:var(--soft)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{aspect-ratio:3/4;border:1.5px dashed var(--line);border-radius:12px;background:var(--card) center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--soft);font-size:.9rem;padding:8px}
+.ph.has{border-style:solid;color:transparent}
+.ph input{display:none}
+.rm{margin-top:6px;background:none;border:0;color:var(--soft);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two textarea{min-height:220px}
+.bar{position:sticky;bottom:0;display:flex;gap:10px;justify-content:space-between;align-items:center;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg);margin-top:30px;font-size:.85rem;color:var(--soft)}
+button.ghost{border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;font:inherit;font-size:.85rem;cursor:pointer}
+@media (max-width:520px){.two{grid-template-columns:1fr}.grid10{grid-template-columns:1fr}}
+#copia{display:none;position:fixed;inset:0;z-index:20;background:rgba(40,25,22,.55);align-items:center;justify-content:center;padding:18px}
+#copia.open{display:flex}
+#copia .box{background:var(--bg);border-radius:16px;padding:20px;max-width:420px;width:100%;max-height:90vh;overflow:auto}
+#copia .go{width:100%;margin-top:10px;flex:none}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:32px}
+.nav .pg{color:var(--soft);font-size:.85rem;flex:1 1 100%}
+button.go{flex:1 1 220px;border:0;background:var(--lila);color:#2B1B18;border-radius:12px;padding:14px 18px;font:inherit;font-weight:700;cursor:pointer}
+button.go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media print{section[hidden],div.cover[hidden]{display:block!important}.nav,#back8,[data-g],#copia{display:none!important}}
+@media print{.bar,.rm,.noprint{display:none}body{background:#fff;color:#000}section{break-inside:avoid}textarea,input[type=text]{border-color:#999;background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<main>
+<div class="cover">
+<h1>Con otros ojos</h1>
+<div class="script" style="font-size:1.9rem;margin:0">Cerrar con amor y presencia</div>
+<p class="sub">Un journaling para ver el año con gratitud · 2026<br>Morena · <a href="https://www.instagram.com/morenamartin.ser?jplx=MWcyMno3dDZzNmczNw==" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@morenamartin.ser</a></p>
+</div>
+
+<section>
+<h2><span class="pill">Cómo usarlo</span></h2>
+<p class="script">Este no es un journaling para planear el año que viene.</p>
+<p>Es para mirar este año vivido con una nueva perspectiva. Pudiendo ver más allá de los logros u objetivos, conectando con el proceso que viviste.</p>
+<div class="tip">Es posible que antes de empezar te dé resistencia, que aparezcan excusas o que sientas que va a haber un momento mejor. Está bien. Te invito a desafiar el relato que ya tenés del año: quizás te encuentres con una versión mucho más amable y amplia de lo que fue.</div>
+</section>
+
+<section>
+<h2><span class="pill">Paso 1: Primera impresión</span></h2>
+<p class="script">Dejá que hable la primera intuición, sin juzgar lo que surge.</p>
+<button class="ghost noprint" id="back8" data-g="8" hidden style="margin-top:16px">Volver al Paso 8</button>
+<label for="p1a">Sin pensarlo ni analizarlo demasiado, ¿cómo fue tu año?</label>
+<textarea id="p1a" data-k="p1a"></textarea>
+<div class="q">¿Salió como esperabas?</div>
+<div class="chips" id="chips"></div>
+<label for="p1c">¿Qué sensación te deja?</label>
+<textarea id="p1c" data-k="p1c"></textarea>
+</section>
+
+<section>
+<h2><span class="pill">Paso 2: Viaje a Enero</span></h2>
+<p class="script">Revisá esos primeros días del año.</p>
+<p>Si tenés un diario o journal, revisá esos primeros días. Si no, mirá fotos, chats, notas del celu o tu calendario.</p>
+<label for="p2">¿Quién eras en Enero? ¿Qué te preocupaba? ¿En qué contexto te encontrabas?</label>
+<textarea id="p2" data-k="p2" style="min-height:200px"></textarea>
+</section>
+
+<section>
+<h2><span class="pill">Paso 3: El recap</span></h2>
+<p class="script">Ahora vamos a hacer tu propio recap. Completá con las situaciones de tu año.</p>
+<div class="scroll"><table id="tabla"></table></div>
+</section>
+
+<section>
+<h2><span class="pill">Paso 4: Cajita feliz</span></h2>
+<p class="script">¿Qué cosas pasaron que te enorgullecen o te sacan una sonrisa al pensarlas?</p>
+<div class="grid10" id="caja"></div>
+<p class="sub">No hace falta que sea algo gigante: poné todo lo que aparezca, grande o chiquito.</p>
+</section>
+
+<section>
+<h2><span class="pill">Paso 5: Clímax</span></h2>
+<label for="p5a" class="script" style="margin-bottom:6px">¿Cuál fue el momento de mayor impacto del año?</label>
+<textarea id="p5a" data-k="p5a"></textarea>
+<label for="p5b">¿Qué te trajo atravesarlo?</label>
+<textarea id="p5b" data-k="p5b"></textarea>
+<label for="p5c">¿Qué hiciste que antes no te veías capaz?</label>
+<textarea id="p5c" data-k="p5c"></textarea>
+</section>
+
+<section>
+<h2><span class="pill">Paso 6: La foto</span></h2>
+<p class="script">Elegí dos fotos: una de enero y una reciente.</p>
+<div class="photos">
+<div><label class="ph" id="f1" tabindex="0">Tocá para elegir<br>la foto de enero<input type="file" accept="image/*"></label><button class="rm" data-rm="f1">Quitar foto</button></div>
+<div><label class="ph" id="f2" tabindex="0">Tocá para elegir<br>la foto reciente<input type="file" accept="image/*"></label><button class="rm" data-rm="f2">Quitar foto</button></div>
+</div>
+<p class="sub">Ojo: sin perderte en tu galería y terminar viendo las fotos de tu perrito :)</p>
+<label for="p6a">¿Qué ves distinto en vos? ¿En quién te convertiste?</label>
+<textarea id="p6a" data-k="p6a"></textarea>
+<label for="p6b">¿Le dirías algo a tu yo de Enero?</label>
+<textarea id="p6b" data-k="p6b"></textarea>
+</section>
+
+<section>
+<h2><span class="pill">Paso 7: Gratitud</span></h2>
+<p class="script">Mirando para atrás, desde el lugar donde estás hoy, ¿qué agradecés haber vivido o transitado?</p>
+<div class="tip">Disparadores: situaciones, aprendizajes, personas, logros, momentos específicos, actividades.</div>
+<label for="p7" class="sr" style="position:absolute;left:-9999px">Gratitud</label>
+<textarea id="p7" data-k="p7" style="min-height:220px;margin-top:14px"></textarea>
+</section>
+
+<section>
+<h2><span class="pill">Paso 8: Cambio de foco</span></h2>
+<p class="script">Releé lo que escribiste en el paso 1: ¿seguís teniendo la misma sensación de tu año?</p>
+<button class="ghost noprint" data-g="1" style="margin-bottom:14px">Ir al Paso 1 para releerlo</button>
+<label for="p8" class="sr" style="position:absolute;left:-9999px">Cambio de foco</label>
+<textarea id="p8" data-k="p8"></textarea>
+<div class="tip" style="margin-top:14px">A veces solo se trata de a qué le ponemos foco. Siempre va a haber más por hacer, conseguir o ser, y está buenísimo, pero nos olvidamos de <b>quiénes ya estamos siendo y de lo que ya estamos viviendo</b>.</div>
+</section>
+
+<section>
+<h2><span class="pill">Dos papelitos</span></h2>
+<p class="script">Mini ritual de cierre</p>
+<div class="two">
+<div><label for="pa" style="margin-top:0"><b>1 · Me llevo de este año</b></label><textarea id="pa" data-k="pa"></textarea></div>
+<div><label for="pb" style="margin-top:0"><b>2 · Dejo atrás</b></label><textarea id="pb" data-k="pb"></textarea></div>
+</div>
+<p class="script" style="font-size:1.3rem">El segundo papel podés quemarlo, con la intención no de que querés dejarlo atrás, sino de que ya lo hiciste.</p>
+</section>
+
+<section>
+<h2><span class="pill">Gracias por regalarte este tiempo</span></h2>
+<p class="script">Cierre</p>
+<p>Espero que haya ampliado tu visión sobre vos mismx. Para mí es un placer abrir espacios de mirada interna; estamos en este camino juntos. Así que, si lo sentís, podés usar esta cajita como último espacio para comentarme cómo lo viviste.</p>
+<p>¡Nos estamos viendo pronto!</p>
+<label for="fb">Tu comentario</label>
+<textarea id="fb" data-k="fb" style="min-height:160px"></textarea>
+<div class="nav noprint"><button class="go" id="send">Enviar por WhatsApp</button><button class="ghost" id="cp">Copiar mensaje</button><button class="ghost" data-copy>Guardar mis respuestas</button></div>
+<p class="sub" id="mailnote" role="status"></p>
+<p class="sub">WhatsApp +54 299 624 8877 · Instagram <a href="https://www.instagram.com/morenamartin.ser?jplx=MWcyMno3dDZzNmczNw==" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">@morenamartin.ser</a></p>
+</section>
+
+<div id="copia" role="dialog" aria-label="Guardar copia"><div class="box">
+<h2 style="font-size:1.3rem">Guardá tu copia</h2>
+<p class="sub"><b>Solo texto:</b> todo lo que escribiste, sin fotos. Enviátelo a vos para tenerlo siempre.</p>
+<button class="go" id="cw">Enviármelo por WhatsApp</button>
+<button class="go" id="ce">Enviármelo por email</button>
+<button class="ghost" id="cc" style="width:100%;margin-top:10px">Copiar todo</button>
+<p class="sub" id="fullp" hidden style="margin-top:18px"><b>Archivo completo:</b> una copia de esta página con tus respuestas y tus fotos, para abrirla cuando quieras.</p>
+<button class="go" id="cf" hidden>Guardar archivo completo</button>
+<p class="sub" id="copianote" role="status"></p>
+<button class="ghost" id="cx" style="width:100%">Cerrar</button>
+</div></div>
+<div class="bar noprint" style="display:none"><span id="st">Se guarda solo en este dispositivo</span><span><button class="ghost" data-copy>Guardar mis respuestas</button> <button class="ghost" id="clr">Borrar todo</button></span></div>
+</main>
+<script>
+(function(){
+var KEY='con-otros-ojos-2026',S={},noStore=false;
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+if(window.__SEED&&typeof window.__SEED==='object')S=window.__SEED;
+var st=document.getElementById('st'),t;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));st.textContent='Guardado';}catch(e){st.textContent='No se pudo guardar en este dispositivo';}clearTimeout(t);t=setTimeout(function(){st.textContent=noStore?'No se guarda en este navegador: usá Guardar copia':'Se guarda solo en este dispositivo'},1800)}
+function bind(el,k){el.value=S[k]||'';el.addEventListener('input',function(){S[k]=el.value;save()})}
+document.querySelectorAll('[data-k]').forEach(function(el){bind(el,el.dataset.k)});
+// chips
+var opts=['Mejor','Peor','Regular','A la medida','Distinto','Otro'],c=document.getElementById('chips');
+opts.forEach(function(o){var l=document.createElement('label');l.className='chip';l.style.margin=0;
+l.innerHTML='<input type="radio" name="exp"><span></span>';l.querySelector('span').textContent=o;
+var i=l.querySelector('input');i.checked=S.exp===o;i.addEventListener('change',function(){S.exp=o;save()});c.appendChild(l)});
+var ot=document.createElement('input');ot.setAttribute('data-dyn','1');ot.type='text';ot.placeholder='Otro: contá cuál';ot.setAttribute('aria-label','Otro');ot.style.marginTop='10px';bind(ot,'expOtro');c.parentNode.insertBefore(ot,c.nextSibling);
+// tabla
+var rows=['Trabajo','Relaciones','Interno','Salud','Otros'],cols=['Qué atravesé','Qué me enseñó','Qué capacidad desarrollé'],tb=document.getElementById('tabla');
+var h='<tr><th></th>'+cols.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr>';
+rows.forEach(function(r,i){h+='<tr><td class="r">'+r+'</td>'+cols.map(function(x,j){return'<td><textarea data-t="r'+i+'c'+j+'" aria-label="'+r+': '+x+'"></textarea></td>'}).join('')+'</tr>'});
+tb.innerHTML=h;tb.querySelectorAll('[data-t]').forEach(function(el){bind(el,el.dataset.t)});
+// cajita
+var cj=document.getElementById('caja');
+for(var n=1;n<=10;n++){(function(n){var d=document.createElement('div');d.innerHTML='<b>'+n+'.</b><input type="text" aria-label="Cosa '+n+'">';bind(d.querySelector('input'),'c'+n);cj.appendChild(d)})(n)}
+// fotos
+function setPh(id){var el=document.getElementById(id),v=S[id];if(v){el.style.backgroundImage='url("'+v+'")';el.classList.add('has')}else{el.style.backgroundImage='';el.classList.remove('has')}}
+['f1','f2'].forEach(function(id){setPh(id);
+document.querySelector('#'+id+' input').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
+var img=new Image(),fr=new FileReader();img.onerror=function(){st.textContent='No se pudo leer esa foto. Probá con otra.'};fr.onerror=img.onerror;fr.onload=function(){img.src=fr.result};img.onload=function(){var m=520,s=Math.min(1,m/Math.max(img.width,img.height)),cv=document.createElement('canvas');
+cv.width=Math.round(img.width*s);cv.height=Math.round(img.height*s);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+S[id]=cv.toDataURL('image/jpeg',.72);setPh(id);save()};fr.readAsDataURL(f);e.target.value=''});
+document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('#'+id+' input').click()}})});
+document.querySelectorAll('[data-rm]').forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.rm;delete S[id];setPh(id);save()})});
+// borrar (confirmación en la página)
+var clr=document.getElementById('clr'),armed=false;
+clr.addEventListener('click',function(){if(!armed){armed=true;clr.textContent='Tocá de nuevo para borrar todo';setTimeout(function(){armed=false;clr.textContent='Borrar todo'},3500);return}
+try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+// pasos
+var secs=[].slice.call(document.querySelectorAll('main>section')),cov=document.querySelector('main>div.cover'),cur=+S.page||0,back8=false;
+if(!(cur>=0&&cur<secs.length))cur=0;
+function show(i,jump){cur=i;back8=!!jump&&i===1;S.page=i;secs.forEach(function(s,j){s.hidden=j!==i});cov.hidden=i!==0;document.getElementById('back8').hidden=!back8;window.scrollTo(0,0);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+secs.forEach(function(s,i){var n=document.createElement('div');n.setAttribute('data-dyn','1');n.className='nav noprint';
+var last=i===secs.length-1,pg=(i>0&&i<=8)?'Paso '+i+' de 8':(last?'Último paso':'');
+n.innerHTML=(pg?'<span class="pg"></span>':'')+(i>0?'<button class="ghost" data-d="-1">Anterior</button>':'')+(last?'':'<button class="go" data-d="1"></button>');
+if(pg)n.querySelector('.pg').textContent=pg;
+var g=n.querySelector('.go');if(g)g.textContent=i===0?'Empezar':'Siguiente: '+secs[i+1].querySelector('h2').textContent;
+n.addEventListener('click',function(e){var d=e.target.getAttribute&&e.target.getAttribute('data-d');if(d)show(cur+ +d)});
+s.appendChild(n)});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-g]');if(b)show(+b.getAttribute('data-g'),true)});
+var TO='5492996248877',note=document.getElementById('mailnote'),fb=document.getElementById('fb');
+function msg(){return (fb.value||'').trim()}
+document.getElementById('send').addEventListener('click',function(){var m=msg();if(!m){note.textContent='Escribí tu comentario antes de enviarlo.';return}
+var u='https://wa.me/'+TO+'?text='+encodeURIComponent('¡Hola Morena! Quería compartirte lo que me dejó tu journaling:\n\n'+m);
+var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+note.textContent='Se abre WhatsApp con el mensaje listo para Morena: tocá Enviar ahí para que le llegue. Si no se abre, usá "Copiar mensaje" y pegalo en tu chat con ella.'});
+document.getElementById('cp').addEventListener('click',function(){var m=msg();if(!m){note.textContent='Escribí tu comentario antes de copiarlo.';return}
+function ok(){note.textContent='Mensaje copiado. Pegalo en tu chat de WhatsApp con Morena.'}function bad(){note.textContent='No se pudo copiar solo: seleccioná el texto y copialo a mano.'}
+try{navigator.clipboard.writeText(m).then(ok,bad)}catch(x){bad()}});
+var cp=document.getElementById('copia'),cn=document.getElementById('copianote');
+function openLink(u){var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
+function summary(){var L=['Con otros ojos · Mi journaling 2026\n'];function add(t,v){if(v&&String(v).trim())L.push(t+'\n'+String(v).trim()+'\n')}
+add('Paso 1 · ¿Cómo fue tu año?',S.p1a);add('¿Salió como esperabas?',[S.exp,S.expOtro].filter(Boolean).join(': '));add('¿Qué sensación te deja?',S.p1c);add('Paso 2 · Viaje a Enero',S.p2);
+rows.forEach(function(r,i){cols.forEach(function(c,j){add('Paso 3 · '+r+' · '+c,S['r'+i+'c'+j])})});
+var it=[];for(var n=1;n<=10;n++)if(S['c'+n])it.push(n+'. '+S['c'+n]);add('Paso 4 · Cajita feliz',it.join('\n'));
+add('Paso 5 · Momento de mayor impacto',S.p5a);add('¿Qué te trajo atravesarlo?',S.p5b);add('¿Qué hiciste que antes no te veías capaz?',S.p5c);
+add('Paso 6 · ¿Qué ves distinto en vos?',S.p6a);add('Lo que le diría a mi yo de Enero',S.p6b);add('Paso 7 · Gratitud',S.p7);add('Paso 8 · Cambio de foco',S.p8);
+add('Me llevo de este año',S.pa);add('Dejo atrás',S.pb);
+return L.length>1?L.join('\n'):L[0]+'\n(Todavía no escribiste nada)'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-copy]');if(b){cn.textContent='';cp.classList.add('open')}});
+document.getElementById('cx').addEventListener('click',function(){cp.classList.remove('open')});
+document.getElementById('cw').addEventListener('click',function(){openLink('https://wa.me/?text='+encodeURIComponent(summary()));cn.textContent='Elegí tu propio chat en WhatsApp y tocá Enviar.'});
+document.getElementById('ce').addEventListener('click',function(){openLink('mailto:?subject='+encodeURIComponent('Mi journaling: Con otros ojos 2026')+'&body='+encodeURIComponent(summary()));cn.textContent='Se abre tu correo: escribí tu propia dirección y tocá Enviar.'});
+document.getElementById('cc').addEventListener('click',function(){var t=summary();function ok(){cn.textContent='Copiado. Pegalo en tus notas o donde quieras.'}function bad(){cn.textContent='No se pudo copiar solo. Probá con WhatsApp o correo.'}try{navigator.clipboard.writeText(t).then(ok,bad)}catch(x){bad()}});
+try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(x){noStore=true;st.textContent='No se guarda en este navegador: usá Guardar copia'}
+var cf=document.getElementById('cf'),fp=document.getElementById('fullp'),DL=null;
+if(window.claude&&claude.use){claude.use('downloads').then(function(d){if(d){DL=d;cf.hidden=false;fp.hidden=false}}).catch(function(){})}
+cf.addEventListener('click',function(){
+if(!DL)return;
+var c=document.documentElement.cloneNode(true);
+c.querySelectorAll('[data-dyn]').forEach(function(x){x.remove()});
+['chips','tabla','caja'].forEach(function(id){c.querySelector('#'+id).innerHTML=''});
+c.querySelectorAll('main>section,main>div.cover').forEach(function(x){x.removeAttribute('hidden')});
+var b8=c.querySelector('#back8');if(b8)b8.setAttribute('hidden','');
+c.querySelector('#copia').classList.remove('open');
+['cf','fullp'].forEach(function(id){c.querySelector('#'+id).setAttribute('hidden','')});
+c.querySelectorAll('.ph').forEach(function(x){x.removeAttribute('style');x.classList.remove('has')});
+['mailnote','copianote'].forEach(function(id){c.querySelector('#'+id).textContent=''});
+c.querySelector('#st').textContent='Se guarda solo en este dispositivo';
+var sc=null;c.querySelectorAll('script:not([src])').forEach(function(x){if(x.textContent.indexOf(KEY)>-1)sc=x});
+if(!sc){cn.textContent='No se pudo armar el archivo desde esta vista.';return}
+var seed=JSON.parse(JSON.stringify(S));seed.page=0;
+var sd=document.createElement('script');sd.textContent='window.__SEED='+JSON.stringify(seed).replace(/</g,'\\u003c')+';';
+sc.parentNode.insertBefore(sd,sc);
+DL.save({filename:'con-otros-ojos-mi-copia.html',data:'<!DOCTYPE html>\n'+c.outerHTML}).then(function(){cn.textContent='Listo: guardaste tu archivo completo.'},function(e){cn.textContent=(e&&e.code==='declined')?'No se guardó el archivo.':'No se pudo guardar el archivo desde acá. Probá abrir la página en un navegador.'})});
+show(cur);
+})();
+</script>
+</body>
+</html>
